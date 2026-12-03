@@ -47,13 +47,13 @@ const FileMenu = (props) => {
   const handleDownloadResolvedJSONClick = useCallback(async () => {
     await fileMenuHandler.current.downloadResolvedJSON();
   }, []);
-  const handleDownloadFlattenedJSONClick = useCallback(async () => {
+  const handleDownloadFlattenJSONClick = useCallback(async () => {
     await fileMenuHandler.current.downloadResolvedJSON({ flatten: true });
   }, []);
   const handleDownloadResolvedYAMLClick = useCallback(async () => {
     await fileMenuHandler.current.downloadResolvedYAML();
   }, []);
-  const handleDownloadFlattenedYAMLClick = useCallback(async () => {
+  const handleDownloadFlattenYAMLClick = useCallback(async () => {
     await fileMenuHandler.current.downloadResolvedYAML({ flatten: true });
   }, []);
 
@@ -72,11 +72,11 @@ const FileMenu = (props) => {
         <DropdownMenuItemDivider />
         <DownloadResolvedJSONMenuItem
           onClick={handleDownloadResolvedJSONClick}
-          onFlattenedClick={handleDownloadFlattenedJSONClick}
+          onFlattenClick={handleDownloadFlattenJSONClick}
         />
         <DownloadResolvedYAMLMenuItem
           onClick={handleDownloadResolvedYAMLClick}
-          onFlattenedClick={handleDownloadFlattenedYAMLClick}
+          onFlattenClick={handleDownloadFlattenYAMLClick}
         />
       </DropdownMenu>
     </>

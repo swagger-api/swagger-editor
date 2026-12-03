@@ -4,7 +4,7 @@ const DownloadResolvedYAMLMenuItem = ({
   getComponent,
   editorSelectors,
   onClick,
-  onFlattenedClick,
+  onFlattenClick,
   children = null,
 }) => {
   const DropdownMenuItem = getComponent('DropdownMenuItem');
@@ -28,8 +28,8 @@ const DownloadResolvedYAMLMenuItem = ({
   if (isContentTypeOpenAPI) {
     return (
       <DropdownMenuNested label={label}>
-        <DropdownMenuItem onClick={onClick}>Inlined references</DropdownMenuItem>
-        <DropdownMenuItem onClick={onFlattenedClick}>Flattened references</DropdownMenuItem>
+        <DropdownMenuItem onClick={onClick}>Inline references</DropdownMenuItem>
+        <DropdownMenuItem onClick={onFlattenClick}>Flatten references</DropdownMenuItem>
       </DropdownMenuNested>
     );
   }
@@ -48,7 +48,7 @@ DownloadResolvedYAMLMenuItem.propTypes = {
   }).isRequired,
   children: PropTypes.node,
   onClick: PropTypes.func.isRequired,
-  onFlattenedClick: PropTypes.func.isRequired,
+  onFlattenClick: PropTypes.func.isRequired,
 };
 
 export default DownloadResolvedYAMLMenuItem;

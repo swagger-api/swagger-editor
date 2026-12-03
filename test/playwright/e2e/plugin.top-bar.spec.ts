@@ -605,7 +605,7 @@ properties:
 });
 
 /**
- * Download Resolved for OpenAPI: nested menu with "Inlined references" and "Flattened references".
+ * Download Resolved for OpenAPI: nested menu with "Inline references" and "Flatten references".
  */
 test.describe('File menu: Download Resolved for OpenAPI', () => {
   const definition = `openapi: 3.0.3
@@ -636,7 +636,7 @@ components:
   const downloadResolved = async (
     page: Page,
     format: 'JSON' | 'YAML',
-    option: 'Inlined references' | 'Flattened references'
+    option: 'Inline references' | 'Flatten references'
   ): Promise<string> => {
     const downloadPromise = page.waitForEvent('download');
     await clickNestedMenuItem(page, 'File', `Download Resolved ${format}`, option);
@@ -656,19 +656,19 @@ components:
     await waitForContentPropagation(page);
   });
 
-  test('should offer inlined and flattened references options', async ({ page }) => {
+  test('should offer inline and flatten references options', async ({ page }) => {
     await page.getByText('File', { exact: true }).first().click();
     await page.getByText('Download Resolved JSON').first().hover();
-    await expect(page.getByText('Inlined references').first()).toBeVisible();
-    await expect(page.getByText('Flattened references').first()).toBeVisible();
+    await expect(page.getByText('Inline references').first()).toBeVisible();
+    await expect(page.getByText('Flatten references').first()).toBeVisible();
 
     await page.getByText('Download Resolved YAML').first().hover();
-    await expect(page.getByText('Inlined references').first()).toBeVisible();
-    await expect(page.getByText('Flattened references').first()).toBeVisible();
+    await expect(page.getByText('Inline references').first()).toBeVisible();
+    await expect(page.getByText('Flatten references').first()).toBeVisible();
   });
 
-  test('should download the document with inlined references as JSON', async ({ page }) => {
-    const content = await downloadResolved(page, 'JSON', 'Inlined references');
+  test('should download the document with inline references as JSON', async ({ page }) => {
+    const content = await downloadResolved(page, 'JSON', 'Inline references');
     const resolved = JSON.parse(content);
 
     expect(content).not.toContain('$ref');
@@ -676,8 +676,8 @@ components:
   });
 
   // requires an apidom-ls release with the `flatten` option of `doDeref` (apidom#5334)
-  test.fixme('should download the document with flattened references as JSON', async ({ page }) => {
-    const content = await downloadResolved(page, 'JSON', 'Flattened references');
+  test.fixme('should download the document with flatten references as JSON', async ({ page }) => {
+    const content = await downloadResolved(page, 'JSON', 'Flatten references');
     const flattened = JSON.parse(content);
 
     expect(flattened.components.schemas).toHaveProperty('inline_response_200');
