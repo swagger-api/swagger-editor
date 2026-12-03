@@ -35,11 +35,11 @@ const FileMenuHandler = (props, ref) => {
     async convertAndSaveAsYAML(event) {
       await convertAndSaveAsYAMLMenuItemHandler.current.convertAndSaveAsYAML(event);
     },
-    async downloadResolvedJSON(event) {
-      await downloadResolvedJSONMenuItemHandler.current.downloadResolvedJSON(event);
+    async downloadResolvedJSON(options) {
+      await downloadResolvedJSONMenuItemHandler.current.downloadResolvedJSON(options);
     },
-    async downloadResolvedYAML(event) {
-      await downloadResolvedYAMLMenuItemHandler.current.downloadResolvedYAML(event);
+    async downloadResolvedYAML(options) {
+      await downloadResolvedYAMLMenuItemHandler.current.downloadResolvedYAML(options);
     },
   }));
 

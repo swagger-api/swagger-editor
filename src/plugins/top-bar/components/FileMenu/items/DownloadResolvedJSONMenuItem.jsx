@@ -4,19 +4,37 @@ const DownloadResolvedJSONMenuItem = ({
   getComponent,
   editorSelectors,
   onClick,
+  onFlattenedClick,
   children = null,
 }) => {
   const DropdownMenuItem = getComponent('DropdownMenuItem');
+  const DropdownMenuNested = getComponent('DropdownMenuNested');
   const isContentTypeOpenAPI = editorSelectors.selectIsContentTypeOpenAPI();
   const isContentTypeAsyncAPI = editorSelectors.selectIsContentTypeAsyncAPI();
   const isContentTypeJSONSchema202012 = editorSelectors.selectIsContentTypeJSONSchema202012();
   const isContentFormatJSON = editorSelectors.selectIsContentFormatJSON();
   const isContentFormatYAML = editorSelectors.selectIsContentFormatYAML();
 
-  return (isContentTypeOpenAPI || isContentTypeAsyncAPI || isContentTypeJSONSchema202012) &&
-    (isContentFormatJSON || isContentFormatYAML) ? (
-    <DropdownMenuItem onClick={onClick}>{children || 'Download Resolved JSON'}</DropdownMenuItem>
-  ) : null;
+  const label = children || 'Download Resolved JSON';
+
+  if (
+    !(isContentTypeOpenAPI || isContentTypeAsyncAPI || isContentTypeJSONSchema202012) ||
+    !(isContentFormatJSON || isContentFormatYAML)
+  ) {
+    return null;
+  }
+
+  // flattening is supported for OpenAPI only
+  if (isContentTypeOpenAPI) {
+    return (
+      <DropdownMenuNested label={label}>
+        <DropdownMenuItem onClick={onClick}>Inlined references</DropdownMenuItem>
+        <DropdownMenuItem onClick={onFlattenedClick}>Flattened references</DropdownMenuItem>
+      </DropdownMenuNested>
+    );
+  }
+
+  return <DropdownMenuItem onClick={onClick}>{label}</DropdownMenuItem>;
 };
 
 DownloadResolvedJSONMenuItem.propTypes = {
@@ -30,6 +48,7 @@ DownloadResolvedJSONMenuItem.propTypes = {
   }).isRequired,
   children: PropTypes.node,
   onClick: PropTypes.func.isRequired,
+  onFlattenedClick: PropTypes.func.isRequired,
 };
 
 export default DownloadResolvedJSONMenuItem;
