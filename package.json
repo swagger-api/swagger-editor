@@ -103,7 +103,6 @@
     "file-dialog": "^0.0.8",
     "immutable": "^5.1.9",
     "js-file-download": "^0.4.12",
-    "js-yaml": "^4.3.2",
     "lodash": "^4.18.1",
     "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@=40.0.0",
     "monaco-marker-data-provider": "^1.2.4",
@@ -120,7 +119,8 @@
     "styled-components": "^6.4.1",
     "swagger-ui-react": "^5.36.0",
     "vscode": "npm:@codingame/monaco-vscode-extension-api@=40.0.0",
-    "vscode-languageclient": "=10.0.0-next.7"
+    "vscode-languageclient": "=10.0.0-next.7",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "@swagger-api/apidom-core": "$@swagger-api/apidom-core",
