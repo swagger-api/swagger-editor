@@ -1,5 +1,5 @@
 import axios from 'axios';
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 import fileDownload from 'js-file-download';
 
 /**
@@ -70,7 +70,7 @@ export const generateClientCodeFromOpenAPI20 =
     editorTopBarActions.generateClientCodeFromOpenAPI20Started({ content, language, requestId });
 
     try {
-      const data = { spec: YAML.load(content) };
+      const data = { spec: YAML.parse(content) };
       const {
         data: { link: downloadURL },
       } = await axios.post(url, data);
