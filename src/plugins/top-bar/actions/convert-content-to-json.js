@@ -49,7 +49,7 @@ export const convertContentToJSON = (content) => async (system) => {
 
   try {
     // intAsBigInt + JSON.rawJSON keep integers beyond Number.MAX_SAFE_INTEGER (e.g. int64) exact
-    const contentObject = YAML.parse(content, { intAsBigInt: true });
+    const contentObject = YAML.parse(content, { intAsBigInt: true, merge: true });
     const contentJSONString = JSON.stringify(
       contentObject,
       (key, value) => (typeof value === 'bigint' ? JSON.rawJSON(value.toString()) : value),

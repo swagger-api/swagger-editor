@@ -70,7 +70,7 @@ export const generateServerCodeFromOpenAPI3 =
     editorTopBarActions.generateServerCodeFromOpenAPI3Started({ content, framework, requestId });
 
     try {
-      const data = { spec: YAML.parse(content), lang: framework, type: 'SERVER' };
+      const data = { spec: YAML.parse(content, { merge: true }), lang: framework, type: 'SERVER' };
       const response = await axios.post(url, data, {
         responseType: 'blob',
       });

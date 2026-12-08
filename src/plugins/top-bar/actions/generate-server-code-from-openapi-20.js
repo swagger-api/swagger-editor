@@ -75,7 +75,7 @@ export const generateServerCodeFromOpenAPI20 =
     editorTopBarActions.generateServerCodeFromOpenAPI20Started({ content, framework, requestId });
 
     try {
-      const data = { spec: YAML.parse(content) };
+      const data = { spec: YAML.parse(content, { merge: true }) };
       const {
         data: { link: downloadURL },
       } = await axios.post(url, data);

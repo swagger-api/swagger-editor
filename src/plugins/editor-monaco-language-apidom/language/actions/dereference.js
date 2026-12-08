@@ -23,7 +23,9 @@ const createDereferenceActionDescriptor = ({ getSystem }) => ({
     });
 
     if (isContentYAML) {
-      const nicelyFormattedYAML = YAML.stringify(YAML.parse(dereferenced, { intAsBigInt: true }));
+      const nicelyFormattedYAML = YAML.stringify(
+        YAML.parse(dereferenced, { intAsBigInt: true, merge: true })
+      );
       system.editorActions.setContent(nicelyFormattedYAML, system.EditorContentOrigin.Resolve);
     } else if (isContentJSON) {
       system.editorActions.setContent(dereferenced, system.EditorContentOrigin.Resolve);
