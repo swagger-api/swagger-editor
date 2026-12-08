@@ -1,5 +1,7 @@
 import YAML from 'yaml';
 
+import stringifyYAML from '../../util/stringify-yaml.ts';
+
 /**
  * Action types.
  */
@@ -49,8 +51,9 @@ export const convertContentToYAML = (content) => async (system) => {
 
   try {
     // intAsBigInt keeps integers beyond Number.MAX_SAFE_INTEGER (e.g. int64) exact
-    const contentObject = YAML.parse(content, { intAsBigInt: true });
-    const contentYAMLString = YAML.stringify(contentObject);
+    // uniqueKeys: false keeps JSON.parse behavior for repeated keys (last one wins)
+    const contentObject = YAML.parse(content, { intAsBigInt: true, uniqueKeys: false });
+    const contentYAMLString = stringifyYAML(contentObject);
 
     return editorActions.convertContentToYAMLSuccess({
       contentYAML: contentYAMLString,
