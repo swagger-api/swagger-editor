@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 
+import stringifyYAML from '../../util/stringify-yaml';
 import { convertContentToJSON } from './convert-content-to-json.js';
 import { convertContentToYAML } from './convert-content-to-yaml.js';
 
@@ -7,7 +8,7 @@ const MAX_INT64 = '9223372036854775807';
 const MIN_INT64 = '-9223372036854775808';
 
 const createSystem = () => ({
-  fn: { generateRequestId: () => 'request-id' },
+  fn: { generateRequestId: () => 'request-id', stringifyYAML },
   editorActions: {
     convertContentToJSONStarted: vi.fn(),
     convertContentToJSONSuccess: vi.fn((arg) => arg),
