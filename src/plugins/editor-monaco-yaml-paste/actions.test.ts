@@ -2,12 +2,13 @@ import YAML from 'yaml';
 import { describe, expect, test, vi } from 'vitest';
 
 import { convertContentToYAML } from '../top-bar/actions/convert-content-to-yaml.js';
+import stringifyYAML from '../util/stringify-yaml';
 import { transformClipboardData } from './actions.js';
 
 const createSystem = () => {
   const executeEdits = vi.fn();
   const system = {
-    fn: { generateRequestId: () => 'request-id' },
+    fn: { generateRequestId: () => 'request-id', stringifyYAML },
     editorSelectors: { selectEditor: () => ({ executeEdits }) },
     editorMonacoYAMLPasteActions: {
       transformClipboardDataStarted: vi.fn(),
