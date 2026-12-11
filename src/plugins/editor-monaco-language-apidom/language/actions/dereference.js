@@ -1,4 +1,4 @@
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 
 import { getWorker } from '../apidom-mode.js';
 
@@ -23,7 +23,9 @@ const createDereferenceActionDescriptor = ({ getSystem }) => ({
     });
 
     if (isContentYAML) {
-      const nicelyFormattedYAML = YAML.dump(YAML.load(dereferenced));
+      const nicelyFormattedYAML = system.fn.stringifyYAML(
+        YAML.parse(dereferenced, { intAsBigInt: true, merge: true })
+      );
       system.editorActions.setContent(nicelyFormattedYAML, system.EditorContentOrigin.Resolve);
     } else if (isContentJSON) {
       system.editorActions.setContent(dereferenced, system.EditorContentOrigin.Resolve);

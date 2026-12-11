@@ -1,4 +1,4 @@
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 
 /**
  * Action types.
@@ -48,8 +48,13 @@ export const convertContentToJSON = (content) => async (system) => {
   editorActions.convertContentToJSONStarted({ content, requestId });
 
   try {
-    const contentObject = YAML.load(content);
-    const contentJSONString = JSON.stringify(contentObject, null, 2);
+    // intAsBigInt + JSON.rawJSON keep integers beyond Number.MAX_SAFE_INTEGER (e.g. int64) exact
+    const contentObject = YAML.parse(content, { intAsBigInt: true, merge: true });
+    const contentJSONString = JSON.stringify(
+      contentObject,
+      (key, value) => (typeof value === 'bigint' ? JSON.rawJSON(value.toString()) : value),
+      2
+    );
 
     return editorActions.convertContentToJSONSuccess({
       contentJSON: contentJSONString,

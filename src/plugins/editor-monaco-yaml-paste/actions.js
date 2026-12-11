@@ -108,8 +108,7 @@ export const transformClipboardData =
       const textWithPadding = fsa.payload
         .split('\n')
         .map((line, i) => (i === 0 ? line : padding + line)) // don't pad first line, it's already indented
-        .join('\n')
-        .replace(/\t/g, '  '); // tabs -> spaces, just to be sure
+        .join('\n');
 
       const editor = editorSelectors.selectEditor();
       editor.executeEdits('', [{ range, text: textWithPadding, forceMoveMarkers: true }]);

@@ -1,4 +1,4 @@
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 
 /**
  * Checks if `content` is valid JSON string.
@@ -52,7 +52,7 @@ export const isValidJSONArray = (content) => {
  */
 export const isValidYAML = (content) => {
   try {
-    return YAML.load(content) && true;
+    return YAML.parse(content, { merge: true }) && true;
   } catch {
     return false;
   }
@@ -66,7 +66,7 @@ export const isValidYAML = (content) => {
  */
 export const isValidYAMLObject = (content) => {
   try {
-    const obj = YAML.load(content);
+    const obj = YAML.parse(content, { merge: true });
     return Object.prototype.toString.call(obj) === '[object Object]';
   } catch {
     return false;
@@ -126,7 +126,7 @@ export const isJSONSchemaDocumentJSON = (content, dialect) => {
  */
 export const isJSONSchemaDocumentYAML = (content, dialect) => {
   try {
-    return isJSONSchemaRoot(YAML.load(content), dialect);
+    return isJSONSchemaRoot(YAML.parse(content, { merge: true }), dialect);
   } catch {
     return false;
   }

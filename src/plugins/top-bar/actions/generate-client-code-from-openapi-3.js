@@ -1,5 +1,5 @@
 import axios from 'axios';
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 import fileDownload from 'js-file-download';
 
 /**
@@ -70,7 +70,7 @@ export const generateClientCodeFromOpenAPI3 =
     editorTopBarActions.generateClientCodeFromOpenAPI3Started({ content, language, requestId });
 
     try {
-      const data = { spec: YAML.load(content), lang: language, type: 'CLIENT' };
+      const data = { spec: YAML.parse(content, { merge: true }), lang: language, type: 'CLIENT' };
       const response = await axios.post(url, data, {
         responseType: 'blob',
       });

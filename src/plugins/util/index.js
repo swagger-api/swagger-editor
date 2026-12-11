@@ -5,6 +5,7 @@ import {
   cancelIdleCallback,
   createSafeActionWrapper,
 } from './fn.js';
+import stringifyYAML from './stringify-yaml.ts';
 
 const UtilPlugin = () => ({
   fn: {
@@ -12,6 +13,7 @@ const UtilPlugin = () => ({
     waitUntil,
     requestIdleCallback,
     cancelIdleCallback,
+    stringifyYAML,
   },
 });
 

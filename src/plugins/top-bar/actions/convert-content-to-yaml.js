@@ -1,4 +1,4 @@
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 
 /**
  * Action types.
@@ -48,8 +48,10 @@ export const convertContentToYAML = (content) => async (system) => {
   editorActions.convertContentToYAMLStarted({ content, requestId });
 
   try {
-    const contentObject = JSON.parse(content);
-    const contentYAMLString = YAML.dump(contentObject);
+    // intAsBigInt keeps integers beyond Number.MAX_SAFE_INTEGER (e.g. int64) exact
+    // uniqueKeys: false keeps JSON.parse behavior for repeated keys (last one wins)
+    const contentObject = YAML.parse(content, { intAsBigInt: true, uniqueKeys: false });
+    const contentYAMLString = fn.stringifyYAML(contentObject);
 
     return editorActions.convertContentToYAMLSuccess({
       contentYAML: contentYAMLString,

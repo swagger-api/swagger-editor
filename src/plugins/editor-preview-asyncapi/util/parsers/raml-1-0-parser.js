@@ -1,4 +1,4 @@
-import YAML from 'js-yaml';
+import YAML from 'yaml';
 
 /* eslint-disable no-param-reassign */
 
@@ -12,7 +12,7 @@ export const Raml10SchemaParser = () => ({
     try {
       let { payload } = message;
       if (typeof payload === 'object') {
-        payload = YAML.dump(payload);
+        payload = YAML.stringify(payload);
       }
 
       message['x-parser-original-schema-format'] = message.schemaFormat || defaultSchemaFormat;
