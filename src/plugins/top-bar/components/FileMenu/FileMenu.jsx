@@ -44,11 +44,17 @@ const FileMenu = (props) => {
   const handleConvertAndSaveAsYAMLClick = useCallback(async (event) => {
     await fileMenuHandler.current.convertAndSaveAsYAML(event);
   }, []);
-  const handleDownloadResolvedJSONClick = useCallback(async (event) => {
-    await fileMenuHandler.current.downloadResolvedJSON(event);
+  const handleDownloadResolvedJSONClick = useCallback(async () => {
+    await fileMenuHandler.current.downloadResolvedJSON();
   }, []);
-  const handleDownloadResolvedYAMLClick = useCallback(async (event) => {
-    await fileMenuHandler.current.downloadResolvedYAML(event);
+  const handleDownloadFlattenJSONClick = useCallback(async () => {
+    await fileMenuHandler.current.downloadResolvedJSON({ flatten: true });
+  }, []);
+  const handleDownloadResolvedYAMLClick = useCallback(async () => {
+    await fileMenuHandler.current.downloadResolvedYAML();
+  }, []);
+  const handleDownloadFlattenYAMLClick = useCallback(async () => {
+    await fileMenuHandler.current.downloadResolvedYAML({ flatten: true });
   }, []);
 
   return (
@@ -64,8 +70,14 @@ const FileMenu = (props) => {
         <ConvertAndSaveAsJSONMenuItem onClick={handleConvertAndSaveAsJSONClick} />
         <ConvertAndSaveAsYAMLMenuItem onClick={handleConvertAndSaveAsYAMLClick} />
         <DropdownMenuItemDivider />
-        <DownloadResolvedJSONMenuItem onClick={handleDownloadResolvedJSONClick} />
-        <DownloadResolvedYAMLMenuItem onClick={handleDownloadResolvedYAMLClick} />
+        <DownloadResolvedJSONMenuItem
+          onClick={handleDownloadResolvedJSONClick}
+          onFlattenClick={handleDownloadFlattenJSONClick}
+        />
+        <DownloadResolvedYAMLMenuItem
+          onClick={handleDownloadResolvedYAMLClick}
+          onFlattenClick={handleDownloadFlattenYAMLClick}
+        />
       </DropdownMenu>
     </>
   );
