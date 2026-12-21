@@ -295,7 +295,7 @@ module.exports = {
 
 ### Prerequisites
 
-Assuming [prerequisites](#prerequisites) are already installed, [Node.js](https://nodejs.org/) `>=26.13` and `npm >=11.20.0`
+Assuming [prerequisites](#prerequisites) are already installed, [Node.js](https://nodejs.org/) `>=26.15` and `npm >=11.21.3`
 are the minimum required versions that this repo runs on, but we recommend using the latest version of Node.js@26.
 
 ### Setting up
