@@ -13,7 +13,7 @@ const DownloadResolvedYAMLMenuItemHandler = forwardRef(
     };
 
     useImperativeHandle(ref, () => ({
-      async downloadResolvedYAML() {
+      async downloadResolvedYAML({ flatten = false } = {}) {
         const content = editorSelectors.selectContent();
         let dereferencedContent = content;
         const isContentYAML = editorSelectors.selectIsContentFormatYAML();
@@ -21,7 +21,7 @@ const DownloadResolvedYAMLMenuItemHandler = forwardRef(
         const fileExtension = '.yaml';
         const fileNameWithExtension = `${fileName}${fileExtension}`;
 
-        const dereferenceFSA = await editorActions.dereferenceContent({ content });
+        const dereferenceFSA = await editorActions.dereferenceContent({ content, flatten });
         if (dereferenceFSA.error) {
           alertDialogMessage.current = dereferenceFSA.meta.errorMessage;
           setIsAlertDialogOpen(true);
