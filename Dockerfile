@@ -1,4 +1,4 @@
-FROM nginx:1.31.9-alpine
+FROM nginx:1.31.11-alpine
 
 LABEL maintainer="vladimir.gorej@smartbear.com" \
       org.opencontainers.image.authors="vladimir.gorej@smartbear.com" \
