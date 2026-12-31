@@ -13,7 +13,7 @@ const DownloadResolvedJSONMenuItemHandler = forwardRef(
     };
 
     useImperativeHandle(ref, () => ({
-      async downloadResolvedJSON() {
+      async downloadResolvedJSON({ flatten = false } = {}) {
         const content = editorSelectors.selectContent();
         let dereferencedContent = content;
         const isContentJSON = editorSelectors.selectIsContentFormatJSON();
@@ -21,7 +21,7 @@ const DownloadResolvedJSONMenuItemHandler = forwardRef(
         const fileExtension = '.json';
         const fileNameWithExtension = `${fileName}${fileExtension}`;
 
-        const dereferenceFSA = await editorActions.dereferenceContent({ content });
+        const dereferenceFSA = await editorActions.dereferenceContent({ content, flatten });
         if (dereferenceFSA.error) {
           alertDialogMessage.current = dereferenceFSA.meta.errorMessage;
           setIsAlertDialogOpen(true);
